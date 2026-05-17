@@ -1,0 +1,360 @@
+
+<h2 class="sr-only">Penjelasan Materi Kisi-Kisi PAI PSKA Kecamatan Cipayung 2025-2026</h2>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.header { padding: 1.5rem 0 1rem; }
+.header h1 { font-size: 18px; font-weight: 500; color: var(--color-text-primary); }
+.header p { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+.tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tab { padding: 6px 16px; border-radius: 20px; border: 0.5px solid var(--color-border-secondary); font-size: 13px; cursor: pointer; background: var(--color-background-primary); color: var(--color-text-secondary); transition: all 0.15s; }
+.tab.active { background: #185FA5; color: #E6F1FB; border-color: #185FA5; }
+.tab:hover:not(.active) { background: var(--color-background-secondary); }
+.filter-bar { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; align-items: center; }
+.filter-btn { padding: 4px 12px; border-radius: 12px; border: 0.5px solid var(--color-border-tertiary); font-size: 12px; cursor: pointer; background: var(--color-background-secondary); color: var(--color-text-secondary); }
+.filter-btn.active { background: #E1F5EE; color: #0F6E56; border-color: #1D9E75; }
+.materi-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; cursor: pointer; transition: border-color 0.15s; }
+.card:hover { border-color: var(--color-border-secondary); }
+.card.expanded { border-color: #185FA5; }
+.card-header { display: flex; align-items: flex-start; gap: 12px; }
+.badge-kelas { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+.kelas5 { background: #E6F1FB; color: #185FA5; }
+.kelas6 { background: #EEEDFE; color: #3C3489; }
+.card-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); line-height: 1.45; flex: 1; }
+.badge-soal { font-size: 11px; padding: 3px 10px; border-radius: 10px; background: var(--color-background-secondary); color: var(--color-text-secondary); white-space: nowrap; flex-shrink: 0; }
+.card-detail { margin-top: 1rem; border-top: 0.5px solid var(--color-border-tertiary); padding-top: 1rem; display: none; }
+.card.expanded .card-detail { display: block; }
+.detail-section { margin-bottom: 1rem; }
+.detail-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-tertiary); margin-bottom: 6px; }
+.detail-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+.penjelasan { font-size: 13px; color: var(--color-text-primary); line-height: 1.7; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; }
+.meta-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.meta-badge { font-size: 11px; padding: 3px 10px; border-radius: 10px; background: #FAEEDA; color: #854F0B; }
+.meta-badge.no { background: #EAF3DE; color: #3B6D11; }
+.summary-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+.stat { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; text-align: center; }
+.stat-num { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.stat-lbl { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+</style>
+
+<div class="header">
+  <h1>Materi PAI — Penilaian Sumatif Satuan Pendidikan</h1>
+  <p>Kecamatan Cipayung · Tahun Pelajaran 2025–2026 · Paket A · 35 Soal</p>
+</div>
+
+<div class="summary-bar">
+  <div class="stat"><div class="stat-num">35</div><div class="stat-lbl">Total soal</div></div>
+  <div class="stat"><div class="stat-num">17</div><div class="stat-lbl">Soal kelas 5</div></div>
+  <div class="stat"><div class="stat-num">18</div><div class="stat-lbl">Soal kelas 6</div></div>
+  <div class="stat"><div class="stat-num">6</div><div class="stat-lbl">Bentuk soal</div></div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="setTab('semua')">Semua materi</button>
+  <button class="tab" onclick="setTab('5')">Kelas 5</button>
+  <button class="tab" onclick="setTab('6')">Kelas 6</button>
+</div>
+
+<div class="filter-bar">
+  <span style="font-size:12px;color:var(--color-text-tertiary)">Topik:</span>
+  <button class="filter-btn active" onclick="setFilter('semua')">Semua</button>
+  <button class="filter-btn" onclick="setFilter('quran')">Al-Qur\'an</button>
+  <button class="filter-btn" onclick="setFilter('aqidah')">Aqidah</button>
+  <button class="filter-btn" onclick="setFilter('akhlak')">Akhlak</button>
+  <button class="filter-btn" onclick="setFilter('fiqih')">Fiqih</button>
+  <button class="filter-btn" onclick="setFilter('tarikh')">Tarikh</button>
+</div>
+
+<div class="materi-grid" id="grid"></div>
+
+<script>
+const data = [
+  {
+    kelas: 5,
+    topik: 'quran',
+    judul: 'Pesan Pokok QS Ali Imran/3:64 dan Al-Baqarah/2:256',
+    bentuk: 'B-S', no: 1,
+    indikator: 'Disajikan ayat, peserta didik mengetahui pesan pokok ayat tersebut.',
+    penjelasan: 'QS Ali Imran/3:64 berisi seruan kepada Ahli Kitab untuk bersepakat pada satu kalimat yang sama, yaitu tidak menyekutukan Allah. QS Al-Baqarah/2:256 menegaskan bahwa tidak ada paksaan dalam agama (la ikraha fid-din), karena kebenaran sudah jelas berbeda dari kesesatan. Kedua ayat ini mengajarkan toleransi, kebebasan beragama, dan tauhid (keesaan Allah).'
+  },
+  {
+    kelas: 5,
+    topik: 'aqidah',
+    judul: 'Makna Iman kepada Hari Akhir',
+    bentuk: 'PG', no: 6,
+    indikator: 'Disajikan narasi, peserta didik dapat menyimpulkan makna iman kepada hari akhir.',
+    penjelasan: 'Iman kepada hari akhir adalah rukun iman ke-5. Maknanya adalah meyakini dengan sepenuh hati bahwa kehidupan dunia akan berakhir dan akan ada kehidupan akhirat (yaumul akhir). Hari akhir mencakup peristiwa kiamat, kebangkitan (ba\'ats), pengumpulan (mahsyar), perhitungan amal (hisab), timbangan amal (mizan), serta balasan surga atau neraka.'
+  },
+  {
+    kelas: 5,
+    topik: 'aqidah',
+    judul: 'Hikmah Beriman kepada Hari Akhir',
+    bentuk: 'PGK', no: 16,
+    indikator: 'Disajikan ilustrasi kegiatan sehari-hari, peserta didik dapat mengevaluasi keterkaitan perilaku dengan hikmah beriman kepada hari akhir.',
+    penjelasan: 'Hikmah beriman kepada hari akhir antara lain: (1) mendorong semangat beribadah dan beramal saleh, (2) menjauhkan diri dari perbuatan maksiat karena sadar akan pertanggungjawaban, (3) menumbuhkan sikap sabar dalam menghadapi cobaan, (4) mendorong sikap adil karena yakin semua amal akan dihitung, dan (5) menumbuhkan optimisme bahwa kebaikan pasti dibalas Allah.'
+  },
+  {
+    kelas: 5,
+    topik: 'akhlak',
+    judul: 'Makna Persaudaraan dalam Islam (Ukhuwah)',
+    bentuk: 'MJ', no: 21,
+    indikator: 'Disajikan beberapa contoh perilaku atau situasi, peserta didik dapat membedakan dan mengidentifikasi jenis persaudaraan yang sesuai.',
+    penjelasan: 'Islam mengenal tiga bentuk persaudaraan: (1) Ukhuwah Islamiyah — persaudaraan sesama umat Islam, (2) Ukhuwah Wathaniyah — persaudaraan sesama bangsa/warga negara tanpa memandang agama, (3) Ukhuwah Basyariyah/Insaniyah — persaudaraan sesama manusia. Ketiga bentuk ini mengajarkan pentingnya hidup rukun dan saling menghormati.'
+  },
+  {
+    kelas: 5,
+    topik: 'akhlak',
+    judul: 'Hikmah Berteman tanpa Membedakan Agama',
+    bentuk: 'UT', no: 31,
+    indikator: 'Peserta didik dapat menyebutkan hikmah berteman tanpa membedakan agama.',
+    penjelasan: 'Hikmah berteman tanpa membedakan agama: (1) menciptakan kerukunan dan kedamaian dalam masyarakat, (2) menumbuhkan sikap toleransi beragama, (3) menghindari konflik dan perpecahan, (4) memperluas jaringan pertemanan, (5) melatih sikap menghargai perbedaan, dan (6) mencerminkan nilai-nilai Islam yang rahmatan lil\'alamin (rahmat bagi seluruh alam).'
+  },
+  {
+    kelas: 5,
+    topik: 'fiqih',
+    judul: 'Ketentuan Pelaksanaan Ibadah Haji dan Qurban',
+    bentuk: 'PG', no: 7,
+    indikator: 'Disajikan pernyataan, peserta didik dapat menyebutkan salah satu rukun haji dengan benar.',
+    penjelasan: 'Rukun haji ada 6: (1) Ihram — niat haji dengan memakai pakaian ihram, (2) Wukuf di Arafah pada 9 Zulhijjah, (3) Tawaf Ifadhah — mengelilingi Ka\'bah 7 kali, (4) Sa\'i — berlari-lari kecil antara bukit Safa dan Marwah, (5) Tahallul — mencukur rambut, (6) Tertib — melaksanakan secara berurutan. Qurban disyariatkan pada Iduladha dan hari tasyrik (10–13 Zulhijjah).'
+  },
+  {
+    kelas: 5,
+    topik: 'fiqih',
+    judul: 'Hikmah Ibadah Haji dan Qurban',
+    bentuk: 'UT', no: 32,
+    indikator: 'Peserta didik dapat menyebutkan hikmah dari pelaksanaan ibadah qurban.',
+    penjelasan: 'Hikmah haji: persatuan umat Islam sedunia, kesetaraan (tidak ada kasta), melatih kesabaran dan ketaatan. Hikmah qurban: (1) mendekatkan diri kepada Allah (taqarrub), (2) mengenang kepatuhan Nabi Ibrahim, (3) berbagi daging kepada fakir miskin, (4) menumbuhkan rasa syukur atas rezeki Allah, (5) menghidupkan syiar Islam.'
+  },
+  {
+    kelas: 5,
+    topik: 'tarikh',
+    judul: 'Keteladanan Khulafaur Rasyidin',
+    bentuk: 'PG', no: 12,
+    indikator: 'Peserta didik mengetahui sikap teladan Khulafaur Rasyidin dalam kehidupan sehari-hari.',
+    penjelasan: 'Khulafaur Rasyidin adalah empat khalifah pengganti Nabi Muhammad: Abu Bakar As-Shiddiq, Umar bin Khattab, Utsman bin Affan, dan Ali bin Abi Thalib. Nilai keteladanan mereka: kejujuran, keadilan, kesederhanaan, ketegasan dalam membela kebenaran, musyawarah, dan pengabdian total kepada Allah dan umat Islam.'
+  },
+  {
+    kelas: 5,
+    topik: 'quran',
+    judul: 'Arti Surat Al-Ma\'un',
+    bentuk: 'PG', no: 8,
+    indikator: 'Disajikan Q.S. Al-Ma\'un, peserta didik dapat menentukan arti dari ayat tersebut.',
+    penjelasan: 'Surat Al-Ma\'un (QS 107) terdiri dari 7 ayat. Isinya: (1) mendustakan agama adalah orang yang menghardik anak yatim dan tidak mendorong memberi makan orang miskin, (2) celaka bagi orang yang shalat tetapi lalai, yang berbuat riya\', dan enggan memberikan bantuan (al-ma\'un = barang-barang berguna/kebutuhan sehari-hari).'
+  },
+  {
+    kelas: 5,
+    topik: 'aqidah',
+    judul: 'Asmaul Husna: Al-Qawiyyu, Al-Qayyum, Al-Muhyi, Al-Mumit, Al-Ba\'its',
+    bentuk: 'B-S', no: 2,
+    indikator: 'Peserta didik dapat menentukan sikap implementasi dari Asmaul Husna tersebut.',
+    penjelasan: 'Lima Asmaul Husna ini bermakna: Al-Qawiyyu (Maha Kuat) — Allah memiliki kekuatan tak terbatas; Al-Qayyum (Maha Berdiri Sendiri) — Allah tidak bergantung pada siapapun; Al-Muhyi (Maha Menghidupkan) — Allah pencipta kehidupan; Al-Mumit (Maha Mematikan) — hanya Allah yang berkuasa atas kematian; Al-Ba\'its (Maha Membangkitkan) — Allah akan membangkitkan manusia di hari kiamat.'
+  },
+  {
+    kelas: 5,
+    topik: 'akhlak',
+    judul: 'Nilai Akhlak Terpuji dari Asmaul Husna',
+    bentuk: 'IS', no: 26,
+    indikator: 'Peserta didik dapat menjelaskan sikap terpuji sebagai keteladanan dari Al-Asmaul Al-Husna.',
+    penjelasan: 'Implementasi akhlak dari Asmaul Husna: Al-Qawiyyu → menjadi pribadi kuat dan tidak mudah menyerah; Al-Qayyum → mandiri dan tidak bergantung berlebihan pada orang lain; Al-Muhyi & Al-Mumit → menyadari bahwa hidup dan mati di tangan Allah sehingga meningkatkan taqwa; Al-Ba\'its → meyakini hari kebangkitan sehingga rajin beramal saleh.'
+  },
+  {
+    kelas: 5,
+    topik: 'tarikh',
+    judul: 'Sebab-sebab Terjadinya Peristiwa Fathu Makkah',
+    bentuk: 'B-S', no: 3,
+    indikator: 'Peserta didik mengetahui sebab terjadinya peristiwa Fathu Makkah.',
+    penjelasan: 'Fathu Makkah (Pembebasan Mekah) terjadi pada 20 Ramadan 8 H / 630 M. Sebab utamanya: kaum Quraisy melanggar Perjanjian Hudaibiyah dengan menyerang Bani Khuza\'ah (sekutu Muslim). Nabi Muhammad kemudian memimpin pasukan 10.000 orang menuju Mekah. Kaum Quraisy tidak mampu melawan dan Abu Sufyan masuk Islam. Peristiwa ini diakhiri dengan pembersihan berhala dari Ka\'bah.'
+  },
+  {
+    kelas: 6,
+    topik: 'quran',
+    judul: 'Pesan Pokok QS Ad-Dhuha',
+    bentuk: 'B-S', no: 4,
+    indikator: 'Disajikan Q.S. Ad-Dhuha, peserta didik dapat menentukan pesan pokok yang sesuai.',
+    penjelasan: 'QS Ad-Dhuha (QS 93) berisi: (1) Allah tidak meninggalkan Nabi Muhammad, (2) akhirat lebih baik dari dunia, (3) Allah akan memberi karunia hingga Nabi puas, (4) Allah menemukannya yatim dan memberi perlindungan, (5) Allah menemukannya bingung dan memberi petunjuk, (6) Allah menemukannya kekurangan dan mencukupkan. Pesan: jangan berputus asa dari rahmat Allah.'
+  },
+  {
+    kelas: 6,
+    topik: 'quran',
+    judul: 'Hukum Bacaan Tafkhim dan Tarqiq',
+    bentuk: 'PGK', no: 17,
+    indikator: 'Peserta didik dapat menentukan hukum bacaan tafkhim dan tarqiq yang sesuai.',
+    penjelasan: 'Tafkhim artinya tebal/berat dalam melafalkan huruf. Tarqiq artinya tipis/ringan. Huruf yang selalu tafkhim: huruf isti\'la\' (خص ضغط قظ). Lafaz Allah dibaca tafkhim jika didahului fathah atau dhammah, dibaca tarqiq jika didahului kasrah. Huruf yang selalu tarqiq: huruf isti\'fal. Ra\' (ر) bisa tafkhim atau tarqiq tergantung syaratnya.'
+  },
+  {
+    kelas: 6,
+    topik: 'aqidah',
+    judul: 'Asmaul Husna: Al-Ghaffar, Al-\'Afuw, Al-Wahid, As-Shamad',
+    bentuk: 'PGK', no: 18,
+    indikator: 'Peserta didik dapat menentukan sikap implementasi dari Asmaul Husna tersebut.',
+    penjelasan: 'Al-Ghaffar (Maha Pengampun) → Allah selalu mengampuni dosa hamba yang bertaubat; Al-\'Afuw (Maha Pemaaf) → Allah menghapus dosa sepenuhnya; Al-Wahid (Maha Esa) → Allah satu-satunya Tuhan, tidak beranak dan tidak diperanakkan; As-Shamad (Maha Dibutuhkan) → semua makhluk bergantung kepada Allah, Allah tidak bergantung pada apapun.'
+  },
+  {
+    kelas: 6,
+    topik: 'akhlak',
+    judul: 'Makna Menyatakan Penyesalan dan Memaafkan',
+    bentuk: 'B-S', no: 5,
+    indikator: 'Peserta didik dapat menentukan sikap yang sesuai dengan teks tentang permintaan maaf dan penyesalan.',
+    penjelasan: 'Dalam Islam, menyatakan penyesalan (taubat) kepada Allah dilakukan dengan: (1) menyesali perbuatan dosa, (2) berhenti dari dosa tersebut, (3) bertekad tidak mengulangi. Memaafkan orang lain adalah akhlak mulia yang sangat dianjurkan Islam. Allah berfirman bahwa memaafkan lebih baik dari membalas kejahatan (QS Asy-Syura: 40). Meminta maaf kepada sesama manusia juga wajib jika melibatkan hak orang lain.'
+  },
+  {
+    kelas: 6,
+    topik: 'fiqih',
+    judul: 'Definisi Halal dan Haram',
+    bentuk: 'PGK', no: 19,
+    indikator: 'Peserta didik dapat menentukan sikap sesuai konsep halal dan haram.',
+    penjelasan: 'Halal adalah segala sesuatu yang diperbolehkan syariat Islam, baik makanan, minuman, maupun perbuatan. Haram adalah segala sesuatu yang dilarang oleh Allah dan Rasul-Nya dengan larangan yang tegas. Makanan haram antara lain: bangkai, darah, babi, binatang yang disembelih bukan atas nama Allah (QS Al-Baqarah: 173). Prinsip: semua halal kecuali yang diharamkan nas (teks Al-Qur\'an/hadis).'
+  },
+  {
+    kelas: 6,
+    topik: 'fiqih',
+    judul: 'Sebab-sebab Halal dan Haram',
+    bentuk: 'PG', no: 11,
+    indikator: 'Peserta didik dapat menentukan alasan yang menyebabkan sesuatu menjadi halal atau haram.',
+    penjelasan: 'Sebab sesuatu menjadi haram: (1) zatnya (dzatiyah) — seperti babi, alkohol, (2) cara memperolehnya — seperti mencuri, korupsi, (3) cara menggunakannya — seperti pisau untuk melukai orang. Sesuatu menjadi halal jika zatnya halal, cara memperolehnya halal (jual beli sah), dan tujuannya baik. Konsep ini penting dalam menentukan makanan, minuman, dan perbuatan sehari-hari.'
+  },
+  {
+    kelas: 6,
+    topik: 'tarikh',
+    judul: 'Nasab dan Gelar Khalifah Abu Bakar dan Umar bin Khattab',
+    bentuk: 'PG', no: 13,
+    indikator: 'Peserta didik dapat menentukan gelar Khalifah Umar bin Khattab.',
+    penjelasan: 'Abu Bakar As-Shiddiq: nama asli Abdullah bin Abi Quhafah, gelar As-Shiddiq (yang membenarkan) karena langsung membenarkan peristiwa Isra\' Mi\'raj. Umar bin Khattab: gelar Al-Faruq (pembeda antara hak dan batil) karena ketegasannya dalam menegakkan kebenaran. Umar memerintah 10 tahun (634–644 M) dan memperluas wilayah Islam ke Persia dan Romawi.'
+  },
+  {
+    kelas: 6,
+    topik: 'tarikh',
+    judul: 'Jasa Khalifah Abu Bakar dan Umar bin Khattab',
+    bentuk: 'PG', no: 14,
+    indikator: 'Peserta didik dapat mengevaluasi jasa Khalifah Umar bin Khattab dalam bidang pemerintahan.',
+    penjelasan: 'Jasa Abu Bakar: memerangi orang yang murtad (riddah), mengumpulkan mushaf Al-Qur\'an pertama kali, mengirim pasukan ke Persia dan Syam. Jasa Umar bin Khattab: membentuk sistem administrasi negara (diwan), menetapkan kalender Hijriyah, membangun Baitul Mal (kas negara), memperluas wilayah (Mesir, Persia, Syiria, Palestina), membentuk pasukan tetap negara.'
+  },
+  {
+    kelas: 6,
+    topik: 'quran',
+    judul: 'Menulis dan Pesan Pokok Q.S. Al-A\'la',
+    bentuk: 'MJ/PGK', no: '20, 23',
+    indikator: 'Peserta didik menentukan lanjutan potongan ayat dan pesan pokok Q.S. Al-A\'la.',
+    penjelasan: 'QS Al-A\'la (QS 87) terdiri dari 19 ayat. Isi dan pesan pokok: (1) perintah mensucikan nama Allah (sabbihisma rabbikal-a\'la), (2) Allah menciptakan dan menyempurnakan makhluk, (3) Allah menentukan takdir dan memberi petunjuk, (4) Allah menumbuhkan dan mengeringkan tumbuhan, (5) Nabi tidak akan melupakan wahyu kecuali yang Allah kehendaki, (6) akhirat lebih baik dan kekal dari dunia.'
+  },
+  {
+    kelas: 6,
+    topik: 'aqidah',
+    judul: 'Hikmah Iman kepada Qadha dan Qadar',
+    bentuk: 'MJ', no: 24,
+    indikator: 'Peserta didik dapat menunjukkan hikmah iman kepada qadha dan qadar.',
+    penjelasan: 'Qadha adalah ketetapan Allah sejak azali. Qadar adalah pelaksanaan ketetapan tersebut. Ini adalah rukun iman ke-6. Hikmah beriman kepada qadha dan qadar: (1) tidak sombong saat berhasil, (2) tidak putus asa saat gagal, (3) mendorong ikhtiar/usaha maksimal, (4) menumbuhkan tawakal kepada Allah, (5) sabar dalam menghadapi musibah, (6) selalu bersyukur atas nikmat.'
+  },
+  {
+    kelas: 6,
+    topik: 'akhlak',
+    judul: 'Makna Hidup Saling Menghargai dan Tugas sebagai Khalifah',
+    bentuk: 'IS', no: 27,
+    indikator: 'Peserta didik dapat menjelaskan tugas utama manusia sebagai khalifah.',
+    penjelasan: 'Manusia diciptakan Allah sebagai khalifah (pemimpin/wakil) di bumi (QS Al-Baqarah: 30). Tugas utama sebagai khalifah: (1) memakmurkan bumi dan menjaga lingkungan, (2) menegakkan keadilan, (3) menyebarkan kebaikan (amar ma\'ruf nahi munkar), (4) hidup saling menghargai antar sesama manusia tanpa memandang suku, ras, dan agama, (5) mengelola alam dengan bertanggung jawab.'
+  },
+  {
+    kelas: 6,
+    topik: 'fiqih',
+    judul: 'Makna Zakat, Sedekah, Infak, dan Hadiah',
+    bentuk: 'IS/PG', no: '10, 28',
+    indikator: 'Peserta didik dapat mengidentifikasi makna dan perilaku berbagi yang sesuai dengan zakat, infak, sedekah, dan hadiah.',
+    penjelasan: 'Zakat: harta yang wajib dikeluarkan dengan syarat tertentu (nisab, haul) kepada 8 golongan mustahik. Infak: mengeluarkan harta di jalan Allah, hukumnya sunnah. Sedekah: pemberian kepada orang lain karena Allah, bisa berupa harta atau non-materi (senyum, tenaga, dll). Hadiah: pemberian kepada seseorang sebagai bentuk penghargaan/kasih sayang, bukan karena membutuhkan.'
+  },
+  {
+    kelas: 6,
+    topik: 'tarikh',
+    judul: 'Peristiwa Fathu Makkah',
+    bentuk: 'MJ', no: 22,
+    indikator: 'Peserta didik dapat mengimplementasikan nilai peristiwa Fathu Makkah dalam kehidupan sehari-hari.',
+    penjelasan: 'Fathu Makkah mengajarkan: (1) kekuatan iman mengalahkan kekuatan fisik, (2) memaafkan musuh adalah kemuliaan (Nabi memaafkan semua penduduk Mekah), (3) perjuangan tanpa kekerasan bila memungkinkan, (4) pentingnya persatuan umat, (5) memenuhi janji dan amanah. Nilai yang dapat diimplementasikan: sikap pemaaf, jujur menepati janji, dan berani membela kebenaran.'
+  },
+  {
+    kelas: 6,
+    topik: 'akhlak',
+    judul: 'Kepedulian terhadap Lingkungan dalam Islam',
+    bentuk: 'UT/IS', no: '29, 33',
+    indikator: 'Peserta didik dapat menjelaskan konsep Islam dan manfaat menjaga lingkungan.',
+    penjelasan: 'Islam sangat menekankan kepedulian lingkungan (hifzhul bi\'ah). Dalil: "Dan janganlah kamu berbuat kerusakan di bumi" (QS Al-Baqarah: 11). Konsep Islam tentang lingkungan: manusia sebagai khalifah wajib menjaga alam. Manfaat menjaga lingkungan: (1) mencegah bencana alam, (2) menjaga keseimbangan ekosistem, (3) kesehatan masyarakat terjaga, (4) mendapat pahala dari Allah. Cara peduli: tidak membuang sampah sembarangan, menanam pohon, hemat air.'
+  },
+  {
+    kelas: 6,
+    topik: 'fiqih',
+    judul: 'Puasa Sunnah: Makna, Jenis, Waktu, dan Hikmah',
+    bentuk: 'PG/UT/MJ', no: '15, 25, 34',
+    indikator: 'Peserta didik memahami puasa sunnah secara menyeluruh dari makna hingga hikmahnya.',
+    penjelasan: 'Puasa sunnah adalah puasa yang dianjurkan selain puasa Ramadan. Jenis dan waktu: (1) Puasa Senin-Kamis — setiap Senin dan Kamis, (2) Puasa Ayyamul Bidh — tanggal 13, 14, 15 setiap bulan Hijriyah, (3) Puasa Daud — sehari puasa sehari tidak, (4) Puasa Syawal — 6 hari di bulan Syawal, (5) Puasa Arafah — 9 Zulhijjah, (6) Puasa Asyura — 10 Muharam. Hikmah: melatih kesabaran, mengendalikan hawa nafsu, menghapus dosa, dan mendekatkan diri kepada Allah.'
+  },
+  {
+    kelas: 6,
+    topik: 'tarikh',
+    judul: 'Gelar Khalifah Utsman bin Affan dan Jasa Ali bin Abi Thalib',
+    bentuk: 'IS/UT', no: '30, 35',
+    indikator: 'Peserta didik dapat menyebutkan gelar Utsman bin Affan dan jasa-jasa Ali bin Abi Thalib.',
+    penjelasan: 'Utsman bin Affan: gelar Dzun Nurain (pemilik dua cahaya) karena menikahi dua putri Nabi (Ruqayyah dan Ummu Kultsum). Jasanya: membukukan Al-Qur\'an secara resmi (mushaf Utsmani). Ali bin Abi Thalib: gelar Karramallahu Wajhah. Jasanya: (1) dikenal sebagai ahli hukum Islam, (2) menumpas pemberontakan, (3) menegakkan prinsip musyawarah, (4) mendirikan lembaga peradilan, (5) dikenal atas kecerdasan dan keberaniannya dalam berbagai pertempuran.'
+  }
+];
+
+let activeTab = 'semua';
+let activeFilter = 'semua';
+
+function setTab(t) {
+  activeTab = t;
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  event.target.classList.add('active');
+  render();
+}
+
+function setFilter(f) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(el => el.classList.remove('active'));
+  event.target.classList.add('active');
+  render();
+}
+
+function toggleCard(id) {
+  const card = document.getElementById('card-' + id);
+  card.classList.toggle('expanded');
+}
+
+function render() {
+  const grid = document.getElementById('grid');
+  let filtered = data.filter(d => {
+    if (activeTab !== 'semua' && String(d.kelas) !== activeTab) return false;
+    if (activeFilter !== 'semua' && d.topik !== activeFilter) return false;
+    return true;
+  });
+
+  grid.innerHTML = filtered.map((d, i) => `
+    <div class="card" id="card-${i}" onclick="toggleCard(${i})">
+      <div class="card-header">
+        <span class="badge-kelas kelas${d.kelas}">Kelas ${d.kelas}</span>
+        <span class="card-title">${d.judul}</span>
+        <span class="badge-soal">No. ${d.no}</span>
+      </div>
+      <div class="card-detail">
+        <div class="detail-section">
+          <div class="detail-label">Indikator soal</div>
+          <div class="detail-text">${d.indikator}</div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Penjelasan materi</div>
+          <div class="penjelasan">${d.penjelasan}</div>
+        </div>
+        <div class="meta-row" style="margin-top:10px">
+          <span class="meta-badge">Bentuk: ${d.bentuk}</span>
+          <span class="meta-badge no">Nomor: ${d.no}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--color-text-tertiary);font-size:14px;">Tidak ada materi yang sesuai filter.</div>';
+  }
+}
+
+render();
+</script>
